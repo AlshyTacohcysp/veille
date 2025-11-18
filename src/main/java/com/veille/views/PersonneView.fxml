@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.shape.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+            styleClass="main-pane" fx:controller="com.veille.controllers.PersonneController">
+
+    <HBox styleClass="header" AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+        <Label text="GESTION DES PERSONNES" styleClass="header-label"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Nouveau" styleClass="hologram-btn" onAction="#handleNewPersonne"/>
+    </HBox>
+
+    <VBox styleClass="content-box" AnchorPane.topAnchor="60" AnchorPane.leftAnchor="20" AnchorPane.rightAnchor="20" AnchorPane.bottomAnchor="20">
+        <HBox spacing="20">
+            <TextField fx:id="searchField" promptText="Rechercher..." styleClass="search-field" HBox.hgrow="ALWAYS"/>
+            <Button text="Recherche Avancée" styleClass="hologram-btn"/>
+        </HBox>
+
+        <TableView fx:id="personneTable" styleClass="jarvis-table" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="nomColumn" text="Nom et Prénoms" prefWidth="200"/>
+                <TableColumn fx:id="codeColumn" text="Code Info" prefWidth="150"/>
+                <TableColumn text="Classe" prefWidth="100"/>
+                <TableColumn text="Âge" prefWidth="80"/>
+            </columns>
+        </TableView>
+
+        <VBox fx:id="editForm" styleClass="edit-form" visible="false" spacing="10">
+            <Label text="ÉDITION" styleClass="form-title"/>
+
+            <GridPane hgap="10" vgap="10">
+                <Label text="Nom et Prénoms:" styleClass="form-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="nomField" GridPane.rowIndex="0" GridPane.columnIndex="1" GridPane.columnSpan="3"/>
+
+                <Label text="Code Info:" styleClass="form-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="codeField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Classe:" styleClass="form-label" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                <TextField fx:id="classField" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+                <Label text="Parents:" styleClass="form-label" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="parentsField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Âge:" styleClass="form-label" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                <TextField fx:id="ageField" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+                <Label text="Domicile:" styleClass="form-label" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="domicileField" GridPane.rowIndex="3" GridPane.columnIndex="1" GridPane.columnSpan="3"/>
+            </GridPane>
+
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Button fx:id="deleteBtn" text="Supprimer" styleClass="danger-btn" visible="false"/>
+                <Button fx:id="saveBtn" text="Enregistrer" styleClass="hologram-btn"/>
+                <Button text="Annuler" styleClass="transparent-btn" onAction="#clearForm"/>
+            </HBox>
+        </VBox>
+    </VBox>
+
+    <!-- Effets holographiques -->
+    <Rectangle styleClass="hologram-effect" width="300" height="5" layoutX="100" layoutY="150"/>
+    <Rectangle styleClass="hologram-effect" width="5" height="300" layoutX="250" layoutY="50"/>
+</AnchorPane>

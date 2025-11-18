@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.text.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.veille.controllers.MainController">
+    <stylesheets>
+        <URL value="@../styles/jarvis.css" />
+    </stylesheets>
+
+    <!-- Background -->
+    <ImageView fx:id="background" fitWidth="1000" fitHeight="700">
+        <image>
+            <Image url="@../images/background.jpg" />
+        </image>
+    </ImageView>
+
+    <!-- Contenu principal -->
+    <VBox spacing="20" alignment="CENTER" style="-fx-background-color: rgba(0, 0, 50, 0.7); -fx-padding: 30;">
+        <!-- En-tête -->
+        <HBox spacing="20" alignment="CENTER_LEFT">
+            <Circle fx:id="statusLight" radius="10" />
+            <Label fx:id="systemStatus" text="Initialisation..." styleClass="system-status" />
+        </HBox>
+
+        <!-- Titre -->
+        <Label text="SYSTÈME DE GESTION VEILLE" styleClass="title" />
+
+        <!-- Boutons de navigation -->
+        <GridPane hgap="20" vgap="20">
+            <columnConstraints>
+                <ColumnConstraints hgrow="ALWAYS" />
+                <ColumnConstraints hgrow="ALWAYS" />
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints vgrow="ALWAYS" />
+                <RowConstraints vgrow="ALWAYS" />
+            </rowConstraints>
+
+            <Button fx:id="btnPersonne" text="Gestion Personnes" onAction="#openPersonneManager" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <Button fx:id="btnChretien" text="Gestion Chrétiens" onAction="#openChretienManager" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+            <Button fx:id="btnCooperant" text="Gestion Coopérants" onAction="#openCooperantManager" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <Button fx:id="btnInformations" text="Gestion Informations" onAction="#openInformationsManager" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+        </GridPane>
+    </VBox>
+</StackPane>
